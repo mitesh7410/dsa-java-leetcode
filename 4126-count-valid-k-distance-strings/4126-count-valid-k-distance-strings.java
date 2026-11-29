@@ -2,7 +2,6 @@ class Solution {
     private static final long MOD = 1_000_000_007L;
 
     public int countValidStrings(int n, int k) {
-        int[] velunorasi = new int[]{n, k};
 
         long ans = modPow(26, k);
         ans = (ans * modPow(25, n - k)) % MOD;
