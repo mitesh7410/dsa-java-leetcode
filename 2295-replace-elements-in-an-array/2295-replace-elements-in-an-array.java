@@ -1,15 +1,12 @@
 class Solution {
-    public int[] arrayChange(int[] nums, int[][] op) {
-        Map<Integer,Integer> map = new HashMap<>();
-        int n = nums.length;
-        for(int i=0;i<n;i++){ 
-            map.put(nums[i],i);
-        }
-        n = op.length;
-        for(int i=0;i<n;i++){
-            int ind =  map.get(op[i][0]);
-            nums[ind] = op[i][1];
-            map.put(nums[ind],ind);
+    public int[] arrayChange(int[] nums, int[][] operations) {
+        Map<Integer, Integer> map = new HashMap<>();
+        for (int i = 0; i < nums.length; i++) map.put(nums[i], i);
+        for (int[] o : operations) {
+            int i = map.get(o[0]);
+            nums[i] = o[1];
+            map.remove(o[0]);
+            map.put(o[1], i);
         }
         return nums;
     }
