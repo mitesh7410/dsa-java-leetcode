@@ -1,29 +1,23 @@
 class Solution {
     public long maxProduct(int[] nums) {
         int n = nums.length;
-        for(int i=0;i<n;i++){
-            if(nums[i]<0) nums[i]=-nums[i];
-        }
-
         int max1 = 0;
         int max2 = 0;
         for(int i=0;i<n;i++){
-            if(nums[i]>max1){
+            int val = nums[i]<0?-nums[i]:nums[i];
+            if(val>max1){
                 max2= max1;
-                max1=nums[i];
+                max1=val;
 
             }
             else{
-                if(nums[i]>max2)
-                  max2 = nums[i];
+                if(val>max2)
+                  max2 = val;
                 
             }
         }
-        long Max =  0;
-        
-            Max = Math.max(Max, (long)max1*max2*100000);
         
         
-        return Max;
+        return (long)max1*max2*100000;
     }
 }
