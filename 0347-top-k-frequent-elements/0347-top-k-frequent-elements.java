@@ -1,22 +1,22 @@
 class Solution {
     public int[] topKFrequent(int[] nums, int k) {
-        Map<Integer,Integer> map = new HashMap<>();
-        for(int i=0;i<nums.length;i++){
-            map.put(nums[i],map.getOrDefault(nums[i],0)+1);
+        PriorityQueue<int[]> pq = new PriorityQueue<>((a,b)->Integer.compare(b[1],a[1]));
+        Arrays.sort(nums);
+        int n = nums.length;
+        for(int i=0;i<n;i++){
+            int j = i;
+            while(j<n&&nums[i]==nums[j]){
+                j++;
+            }
+            int[] arr = new int[]{nums[i], j-i};
+            pq.offer(arr);
+            i=j-1;
         }
-        PriorityQueue<Map.Entry<Integer,Integer>> pq = new PriorityQueue<>((a,b)->a.getValue()-b.getValue());
-        for(Map.Entry<Integer, Integer> entry : map.entrySet()){
-            pq.offer(entry);
-            if(pq.size()>k)
-            pq.poll();
+        int ans[] = new int[k];
+        for(int i=0;i<k;i++){
+            int[] arr = pq.poll();
+            ans[i]=arr[0];
         }
-      
-       int[] num = new int[k];
-       int i=0;
-       while(!pq.isEmpty()){
-        num[i]=pq.poll().getKey();
-        i++;
-       }
-        return num;
+        return ans;
     }
 }
