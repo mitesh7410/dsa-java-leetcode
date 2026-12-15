@@ -1,51 +1,49 @@
+
 class Solution {
-    List<Integer> Land(int[][]land, boolean vis[][], int r, int c){
-        List<Integer> li =  new ArrayList<>();
-        int i=r,j=c,k=c;
-        while(j>=0&&land[r][j]==1){
-            j--;
+    public static int[] dfs(int[][] land, int row, int col) {
+
+        int mr = row;
+        int mc = col;
+
+        for (int i = row; i < land.length; i++) {
+            if (land[i][col] != 1) {
+                break;
+            }
+            mr = i;
         }
-        li.add(r);
-        li.add(j+1);
-        while(k<land[0].length&&land[r][k]==1){
-            k++;
+
+        for (int j = col; j < land[0].length; j++) {
+            if (land[row][j] != 1) {
+                break;
+            }
+            mc = j;
         }
-        
-        while(i<land.length&&land[i][c]==1){
-            i++;
-        }
-        li.add(i-1);
-        li.add(k-1);
-        for(int a = r;a<i;a++){
-            for(int b=j+1;b<k;b++){
-                vis[a][b] = true;
+
+        for (int i = row; i <= mr; i++) {
+            for (int j = col; j <= mc; j++) {
+                land[i][j] = 0;
             }
         }
 
-        return li;
-
+        return new int[]{row, col, mr, mc};
     }
+
     public int[][] findFarmland(int[][] land) {
+
         int m = land.length;
-        int n =  land[0].length;
-        boolean[][] vis = new boolean[m][n];
-        List<List<Integer>> ans =new ArrayList<>();
-        for(int i=0;i<m;i++){
-            for(int j=0;j<n;j++){
-                if(vis[i][j]||land[i][j]==0) continue;
-                ans.add(Land(land,vis,i,j));
+        int n = land[0].length;
+
+        List<int[]> ans = new ArrayList<>();
+
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                if (land[i][j] == 1) {
+                    int[] temp = dfs(land, i, j);
+                    ans.add(temp);
+                }
             }
         }
-       
-        int size = ans.size();
-        int[][] res = new int[size][4];
-        if(ans.isEmpty()) return res;
-        for(int i = 0;i<size;i++){
-            for(int j=0;j<4;j++){
-                res[i][j] = ans.get(i).get(j);
-            }                
-        }
 
-        return res;
+        return ans.toArray(new int[ans.size()][]);
     }
 }
