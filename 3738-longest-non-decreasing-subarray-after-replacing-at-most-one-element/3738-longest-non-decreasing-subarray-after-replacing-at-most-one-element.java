@@ -1,27 +1,40 @@
 class Solution {
     public int longestSubarray(int[] nums) {
         int n = nums.length;
-        int left[] = new int[n];
-        int right[] = new int[n];
-        Arrays.fill(left,1);
-        Arrays.fill(right,1);
-        for(int i=1;i<n;i++){
-            if(nums[i]>=nums[i-1]) left[i] = left[i-1]+1;
-        } 
-        for(int i=n-2;i>=0;i--){
-            if(nums[i]<=nums[i+1]) right[i] = right[i+1]+1;
+        if (n <= 1) {
+            return n;
         }
-        int max = 1;
-        for(int i = 0; i<n ; i++){
-            int l = i>0?left[i-1]:0;
-            int r = i<n-1?right[i+1]:0;
-            max = Math.max(Math.max(l+1,r+1),max);
-            if(i==0||i==n-1||nums[i-1]<=nums[i+1]){
-                max = Math.max(max, l+1+r);
+        int prevStart = -1;
+        int currStart = 0;
+        int maxLength = 1;
+        for (int currEnd = 0; currEnd < n; currEnd++) {
+            if (currEnd + 1 < n && nums[currEnd] <= nums[currEnd + 1]) {
+                continue;
             }
+            int currSize = currEnd - currStart + 1;
+            maxLength = Math.max(maxLength, currSize);
+            if (prevStart != -1) {
+                int prevEnd = currStart - 1;
+                int prevSize = prevEnd - prevStart + 1;
+                int candidate;
+                if (prevSize == 1 || currSize == 1) {
+                    candidate = prevSize + currSize;
+                } else {
+                    int a = nums[prevEnd - 1];
+                    int b = nums[prevEnd];
+                    int c = nums[currStart];
+                    int d = nums[currStart + 1];
+                    if (c >= a || d >= b) {
+                        candidate = prevSize + currSize;
+                    } else {
+                        candidate = Math.max(prevSize, currSize) + 1;
+                    }
+                }
+                maxLength = Math.max(maxLength, candidate);
+            }
+            prevStart = currStart;
+            currStart = currEnd + 1;
         }
-        return max;
-
+        return maxLength;
     }
-
 }
