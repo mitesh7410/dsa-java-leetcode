@@ -14,10 +14,17 @@
  * }
  */
 class Solution {
+    private TreeNode node(TreeNode root, int val){
+        if(root==null) return new TreeNode(val);
+        
+       if(root.val>val) root.left = node(root.left,val);
+       else root.right = node(root.right,val);
+
+       return root;
+    }
     public TreeNode insertIntoBST(TreeNode root, int val) {
         if(root==null) return new TreeNode(val);
-        if(root.val>val) root.left = insertIntoBST(root.left,val);
-        else root.right = insertIntoBST(root.right,val);
+        node(root,val);
         return root;
     }
 }
